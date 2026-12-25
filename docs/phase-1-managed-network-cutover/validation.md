@@ -25,7 +25,7 @@ Validate that the managed network cutover was successful and that all core servi
 | DHCP reservations | ✅ Passed | [ER605 Address Reservations](../../screenshots-redacted/phase-1-managed-network-cutover/04-er605-address-reservations.png) |
 | Managed switch online | ✅ Passed | [Managed Switch Online in Omada](../../screenshots-redacted/phase-1-managed-network-cutover/05-managed-switch-online-in-omada.png) |
 | Switch port mapping | ✅ Passed | [Managed Switch Port Map](../../screenshots-redacted/phase-1-managed-network-cutover/06-managed-switch-port-map.png) |
-| PoE status for Pi nodes | ✅ Passed | [PoE Status for Pi Nodes](../../screenshots-redacted/phase-1-managed-network-cutover/07-poe-status-pi-nodes.png) |
+| Switch PoE and port state | ✅ Passed | [Managed Switch PoE and Port State](../../screenshots-redacted/phase-1-managed-network-cutover/07-poe-status-pi-nodes.png) |
 | Wired client DHCP | ✅ Passed | Screenshot withdrawn because it exposed client hardware identifiers |
 | Wireless client DHCP | ✅ Passed | [Wi-Fi Client DHCP from ER605](../../screenshots-redacted/phase-1-managed-network-cutover/11-wifi-client-dhcp-from-er605.png) |
 | DNS through Pi-hole VIP | ✅ Passed | [DNS Validation Through Pi-hole VIP](../../screenshots-redacted/phase-1-managed-network-cutover/12-dns-validation-pihole-vip.png) |
