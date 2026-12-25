@@ -71,6 +71,11 @@ Instead of only documenting a working home network, this project focuses on the 
 
 ## Current Architecture Overview
 
+The [network map](diagrams/current-topology.md) shows every switch port with
+its native and tagged VLAN, the segments and the zone policies. The
+[zone matrix](diagrams/phase-2-zone-matrix.svg) shows which flows cross
+between segments.
+
 ### Physical Network Path
 
 ```text
@@ -80,23 +85,23 @@ ONT
   ↓
 AT&T Gateway / IP Passthrough
   ↓
-UniFi UDM Pro Router / Firewall
+UniFi UDM Pro Router / Zone-Based Firewall
   ↓
 UniFi USW-24-PoE Managed Switch
-  ├── Deco Mesh APs
-  ├── Proxmox Host
-  ├── Primary Pi-hole Node
-  ├── Secondary Pi-hole Node
-  ├── Wired Clients
-  └── Wireless Clients
+  ├── Servers (untagged): Proxmox nodes, Pi-hole pair, reverse proxy, subnet routers
+  ├── Clients (VLAN 20): wired owner stations
+  └── Untrusted Wi-Fi (VLAN 21): Deco mesh in AP mode and every wireless client
 ```
+
+Lab services (11), CI (12), Agents (13) and Guests (30) exist and are empty.
+VLAN ids are the Phase 2 examples, not the real plan.
 
 ### DNS Resolution Path
 
 ```text
-Client Device
+Client Device (Clients or Untrusted Wi-Fi)
   ↓
-UDM Pro DHCP-Provided DNS
+UDM Pro DHCP-Provided DNS, allowed to Servers on port 53 only
   ↓
 Pi-hole HA VIP
   ↓
@@ -126,7 +131,9 @@ Discord Alerts
 ```text
 Admin Endpoint
   ↓
-Trusted LAN / Tailscale
+Clients segment (owner range) / Tailscale subnet routers
+  ↓
+Zone policy: admin ports to Servers
   ↓
 Proxmox / UniFi Network / Pi-hole / Monitoring Services
 ```
@@ -137,12 +144,12 @@ Proxmox / UniFi Network / Pi-hole / Monitoring Services
 
 | Phase | Status | Focus |
 |---|---:|---|
-| Phase 1 - Managed Router/Switch Cutover | ✅ Complete | ER605 cutover, managed switch integration, Deco AP mode, baseline validation |
-| UniFi Hardware Refresh (2026-09-27) | ✅ Complete | UDM Pro and USW-24-PoE replaced the ER605 and TL-SG2210P without adding segmentation |
-| Phase 2 - VLAN Segmentation | 🔄 In Progress | Segments and zones live; stations and Wi-Fi mesh moved; servers still to move |
-| Phase 3 - Firewall Policy | ⏳ Planned | Per-service policies as servers move; the base zone matrix landed in Phase 2 |
-| Phase 4 - Wireless SSID Mapping | ⏳ Planned | SSID-to-VLAN mapping for trusted, guest, IoT, and lab wireless |
-| Phase 5 - Monitoring and Operations | ⏳ Planned | Monitoring updates, dashboards, runbooks, backups, validation procedures |
+| Phase 1 - Managed Router/Switch Cutover | Complete | ER605 cutover, managed switch integration, Deco AP mode, baseline validation |
+| UniFi Hardware Refresh (2026-09-27) | Complete | UDM Pro and USW-24-PoE replaced the ER605 and TL-SG2210P without adding segmentation |
+| Phase 2 - VLAN Segmentation | In Progress | Segments and zones live; stations and Wi-Fi mesh moved; servers still to move |
+| Phase 3 - Firewall Policy | Planned | Per-service policies as servers move; the base zone matrix landed in Phase 2 |
+| Phase 4 - Wireless SSID Mapping | Planned | SSID-to-VLAN mapping for trusted, guest, IoT, and lab wireless |
+| Phase 5 - Monitoring and Operations | Planned | Monitoring updates, dashboards, runbooks, backups, validation procedures |
 
 Phase 1 documents the ER605 and Omada cutover as it happened. The 2026-09-27 UniFi refresh kept the same flat LAN, gateway, DHCP, and DNS behavior. Phase 2 onward uses the UniFi hardware.
 
@@ -227,19 +234,19 @@ Phase 1 documents the ER605 and Omada cutover as it happened. The 2026-09-27 Uni
 
 | Validation Area | Result |
 |---|---:|
-| Internet access | ✅ Passed |
-| DHCP assignment | ✅ Passed |
-| DNS resolution | ✅ Passed |
-| Pi-hole HA VIP | ✅ Passed |
-| Primary Pi-hole node | ✅ Passed |
-| Secondary Pi-hole node | ✅ Passed |
-| Unbound recursion | ✅ Passed |
-| Proxmox access | ✅ Passed |
-| Omada Controller access | ✅ Passed |
-| Managed switch connectivity | ✅ Passed |
-| Deco AP mode wireless access | ✅ Passed |
-| Grafana / Prometheus monitoring | ✅ Passed |
-| Remote management access | ✅ Passed |
+| Internet access | Passed |
+| DHCP assignment | Passed |
+| DNS resolution | Passed |
+| Pi-hole HA VIP | Passed |
+| Primary Pi-hole node | Passed |
+| Secondary Pi-hole node | Passed |
+| Unbound recursion | Passed |
+| Proxmox access | Passed |
+| Omada Controller access | Passed |
+| Managed switch connectivity | Passed |
+| Deco AP mode wireless access | Passed |
+| Grafana / Prometheus monitoring | Passed |
+| Remote management access | Passed |
 
 ---
 

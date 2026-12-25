@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="990" viewBox="0 0 1800 990" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Lab network, 2026-11-19</title>
+  <desc id="dsc">Network map of a home lab after VLAN segmentation: edge chain, UniFi gateway and switch with port, native and tagged VLAN per link, four Proxmox nodes and their services on the server segment, wired stations on Clients, the Wi-Fi mesh on its own untrusted segment, a VLAN legend, a switch port panel and the zone firewall policies. Example addresses from RFC 5737; devices shown by role.</desc>
+  <defs>
+    <style>
+    .bg { fill: #0d1117; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .boxd { fill: #0d1117; stroke: #6e7681; stroke-width: 1; stroke-dasharray: 4 3; }
+    .panel { fill: #11161d; stroke: #30363d; stroke-width: 1; }
+    .grp { fill: none; stroke-width: 1; stroke-opacity: 0.55; }
+    .grpd { fill: none; stroke-width: 1; stroke-opacity: 0.7; stroke-dasharray: 6 4; }
+    .rule { stroke: #30363d; stroke-width: 1; }
+    .l { fill: none; stroke-width: 1.5; }
+    .lw { stroke: #8b949e; }
+    text { font-family: 'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace; font-size: 11px; fill: #e6edf3; }
+    .title { font-size: 20px; font-weight: 700; }
+    .name { font-size: 13px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; }
+    .m { fill: #8b949e; }
+    .d { fill: #6e7681; }
+    .s { font-size: 10px; }
+    .tb { font-size: 10.5px; }
+    .b { font-weight: 700; }
+    .live { fill: #3fb950; }
+    .plan { fill: #d29922; }
+    .warn { fill: #f0883e; }
+    .v-core { fill: #58a6ff; }
+    .s-core { stroke: #58a6ff; }
+    .v-mgmt { fill: #8b949e; }
+    .s-mgmt { stroke: #8b949e; }
+    .v-lab { fill: #bc8cff; }
+    .s-lab { stroke: #bc8cff; }
+    .v-ci { fill: #f778ba; }
+    .s-ci { stroke: #f778ba; }
+    .v-agents { fill: #39c5cf; }
+    .s-agents { stroke: #39c5cf; }
+    .v-clients { fill: #3fb950; }
+    .s-clients { stroke: #3fb950; }
+    .v-wifi { fill: #d29922; }
+    .s-wifi { stroke: #d29922; }
+    .v-guests { fill: #f85149; }
+    .s-guests { stroke: #f85149; }
+    .v-k8s { fill: #ffa657; }
+    .s-k8s { stroke: #ffa657; }
+    </style>
+  </defs>
+  <rect width="1800" height="990" class="bg"/>
+    <text x="30" y="42" class="title">Lab network, 2026-11-19</text>
+    <text x="30" y="64" class="m">Public copy. Addresses are RFC 5737 examples and devices are shown by role. Layout and policies match the private map.</text>
+  <!-- edge -->
+  <g id="internet">
+    <rect x="30" y="96" width="170" height="48" rx="6" class="box"/>
+    <text x="40" y="115" class="name">Internet</text>
+    <text x="40" y="131" class="m">AT&amp;T Fiber, 1 Gbps</text>
+  </g>
+    <polyline points="115,144 115,176" class="l lw"/>
+    <text x="121" y="164" class="m s">WAN</text>
+  <g id="isp-gateway">
+    <rect x="30" y="176" width="170" height="62" rx="6" class="boxd"/>
+    <text x="40" y="195" class="name">AT&amp;T gateway</text>
+    <text x="40" y="211" class="m">IP passthrough</text>
+    <text x="40" y="225" class="m">ISP managed</text>
+  </g>
+    <polyline points="115,238 115,280" class="l lw"/>
+    <text x="121" y="263" class="m s">WAN</text>
+  <g id="gateway">
+    <rect x="30" y="280" width="170" height="118" rx="6" class="box"/>
+    <text x="40" y="299" class="name">UDM Pro</text>
+    <text x="40" y="315" class="m">gateway, DHCP, zones</text>
+    <text x="40" y="329" class="m">192.0.2.1</text>
+    <text x="40" y="343" class="m">first host per /27</text>
+    <text x="40" y="357" class="m">posture Block All</text>
+    <text x="40" y="371" class="m">mDNS proxy off</text>
+  </g>
+    <polyline points="200,364 250,364" class="l lw"/>
+    <text x="207" y="357" class="m s">uplink</text>
+  <!-- Proxmox nodes, Core -->
+  <g id="node-1">
+    <rect x="250" y="96" width="235" height="184" rx="6" class="box" style="stroke:#58a6ff;stroke-opacity:0.6"/>
+    <text x="260" y="115" class="name">node 1</text>
+    <text x="260" y="131" class="m">Proxmox, 192.0.2.3</text>
+    <text x="260" y="145" class="m">infrastructure</text>
+    <line x1="260" y1="157" x2="475" y2="157" class="rule"/>
+    <circle cx="265" cy="169" r="3.5" class="v-core"/>
+    <text x="275" y="173">DNS A, Pi-hole</text>
+    <text x="475" y="173" class="m s" text-anchor="end">.11</text>
+    <circle cx="265" cy="186" r="3.5" class="v-core"/>
+    <text x="275" y="190">subnet router A</text>
+    <text x="475" y="190" class="m s" text-anchor="end">.13</text>
+    <circle cx="265" cy="203" r="3.5" class="v-core"/>
+    <text x="275" y="207">automation, n8n</text>
+    <text x="475" y="207" class="m s" text-anchor="end">.15</text>
+    <circle cx="265" cy="220" r="3.5" class="v-core"/>
+    <text x="275" y="224">git, Forgejo</text>
+    <text x="475" y="224" class="m s" text-anchor="end">.16</text>
+    <circle cx="265" cy="237" r="3.5" class="v-core"/>
+    <text x="275" y="241">CI runner</text>
+    <text x="475" y="241" class="m s" text-anchor="end">.17</text>
+  </g>
+    <polyline points="367,280 367,330" class="l s-core"/>
+    <text x="373" y="318" class="s"><tspan class="b">p21 </tspan><tspan class="v-core">U1</tspan></text>
+  <g id="node-2">
+    <rect x="495" y="96" width="235" height="184" rx="6" class="box" style="stroke:#58a6ff;stroke-opacity:0.6"/>
+    <text x="505" y="115" class="name">node 2</text>
+    <text x="505" y="131" class="m">Proxmox, 192.0.2.4</text>
+    <text x="505" y="145" class="m">services</text>
+    <line x1="505" y1="157" x2="720" y2="157" class="rule"/>
+    <circle cx="510" cy="169" r="3.5" class="v-core"/>
+    <text x="520" y="173">DNS B, Pi-hole</text>
+    <text x="720" y="173" class="m s" text-anchor="end">.12</text>
+    <circle cx="510" cy="186" r="3.5" class="v-core"/>
+    <text x="520" y="190">subnet router B</text>
+    <text x="720" y="190" class="m s" text-anchor="end">.14</text>
+    <circle cx="510" cy="203" r="3.5" class="v-core"/>
+    <text x="520" y="207">reverse proxy, Caddy</text>
+    <text x="720" y="207" class="m s" text-anchor="end">.18</text>
+    <circle cx="510" cy="220" r="3.5" class="v-core"/>
+    <text x="520" y="224">secrets broker</text>
+    <text x="720" y="224" class="m s" text-anchor="end">.19</text>
+    <circle cx="510" cy="237" r="3.5" class="v-core"/>
+    <text x="520" y="241">remote desktop</text>
+    <text x="720" y="241" class="m s" text-anchor="end">.20</text>
+    <circle cx="510" cy="254" r="3.5" class="v-core"/>
+    <text x="520" y="258">monitoring</text>
+    <text x="720" y="258" class="m s" text-anchor="end">.21</text>
+  </g>
+    <polyline points="612,280 612,330" class="l s-core"/>
+    <text x="618" y="318" class="s"><tspan class="b">p22 </tspan><tspan class="v-core">U1</tspan></text>
+  <g id="node-3">
+    <rect x="740" y="96" width="200" height="184" rx="6" class="box" style="stroke:#58a6ff;stroke-opacity:0.6"/>
+    <text x="750" y="115" class="name">node 3</text>
+    <text x="750" y="131" class="m">Proxmox, 192.0.2.5</text>
+    <text x="750" y="145" class="m">backup</text>
+    <line x1="750" y1="157" x2="930" y2="157" class="rule"/>
+    <circle cx="755" cy="169" r="3.5" class="v-core"/>
+    <text x="765" y="173">backup server, PBS</text>
+    <text x="930" y="173" class="m s" text-anchor="end">.22</text>
+    <text x="750" y="270" class="d s">datastore on a local HDD</text>
+  </g>
+    <polyline points="840,280 840,330" class="l s-core"/>
+    <text x="846" y="318" class="s"><tspan class="b">p19 </tspan><tspan class="v-core">U1</tspan></text>
+  <g id="node-4">
+    <rect x="950" y="96" width="230" height="184" rx="6" class="box" style="stroke:#58a6ff;stroke-opacity:0.6"/>
+    <text x="960" y="115" class="name">node 4</text>
+    <text x="960" y="131" class="m">Proxmox, 192.0.2.6</text>
+    <text x="960" y="145" class="m">small form factor</text>
+    <text x="960" y="159" class="m">bridge VLAN aware, no guests</text>
+    <line x1="960" y1="171" x2="1170" y2="171" class="rule"/>
+    <circle cx="965" cy="183" r="3.5" fill="none" class="s-ci" stroke-width="1.2"/>
+    <text x="975" y="187" class="d">CI runner 2</text>
+    <text x="1170" y="187" class="m s" text-anchor="end">planned, CI</text>
+    <text x="960" y="270" class="d s">tagged Lab VLAN proven</text>
+  </g>
+    <polyline points="1065,280 1065,330" class="l s-core"/>
+    <text x="1071" y="318" class="s"><tspan class="b">p17 </tspan><tspan class="v-core">U1</tspan> <tspan class="v-lab">T11</tspan> <tspan class="v-ci">T12</tspan></text>
+  <!-- switch -->
+  <g id="switch">
+    <rect x="250" y="330" width="930" height="68" rx="6" class="box"/>
+    <text x="260" y="349" class="name">USW-24-PoE  192.0.2.2</text>
+    <text x="260" y="365" class="m">managed PoE switch, adopted by the gateway, 24 ports</text>
+    <text x="260" y="379" class="m">ports 1 to 14 free; uplink port and some port profiles not recorded</text>
+  </g>
+  <!-- Clients 20 -->
+  <g id="seg-20">
+    <rect x="250" y="440" width="560" height="150" rx="6" class="grp s-clients"/>
+    <polyline points="325,398 325,452" class="l s-clients"/>
+    <text x="331" y="428" class="s"><tspan class="b">p15 </tspan><tspan class="v-clients">U20</tspan></text>
+  <g id="st-1">
+    <rect x="260" y="452" width="130" height="92" rx="6" class="box"/>
+    <text x="270" y="471" class="name">station 2</text>
+    <text x="270" y="487" class="m">mini PC</text>
+    <text x="270" y="501" class="m">agents, storage</text>
+    <text x="270" y="515" class="v-clients">192.0.2.131</text>
+  </g>
+    <polyline points="463,398 463,452" class="l s-clients"/>
+    <text x="469" y="428" class="s"><tspan class="b">p16 </tspan><tspan class="v-clients">U20</tspan></text>
+  <g id="st-2">
+    <rect x="398" y="452" width="130" height="92" rx="6" class="box"/>
+    <text x="408" y="471" class="name">station 3</text>
+    <text x="408" y="487" class="m">mini PC</text>
+    <text x="408" y="501" class="m">control seat</text>
+    <text x="408" y="515" class="v-clients">192.0.2.132</text>
+  </g>
+    <polyline points="601,398 601,452" class="l s-clients"/>
+    <text x="607" y="428" class="s"><tspan class="b">p18 </tspan><tspan class="v-clients">U20</tspan></text>
+  <g id="st-3">
+    <rect x="536" y="452" width="130" height="92" rx="6" class="box"/>
+    <text x="546" y="471" class="name">station 4</text>
+    <text x="546" y="487" class="m">desktop</text>
+    <text x="546" y="501" class="m"></text>
+    <text x="546" y="515" class="v-clients">192.0.2.133</text>
+  </g>
+    <polyline points="739,398 739,452" class="l s-clients"/>
+    <text x="745" y="428" class="s"><tspan class="b">p20 </tspan><tspan class="v-clients">U20</tspan></text>
+  <g id="st-4">
+    <rect x="674" y="452" width="130" height="92" rx="6" class="box"/>
+    <text x="684" y="471" class="name">admin station</text>
+    <text x="684" y="487" class="m">desktop + WSL</text>
+    <text x="684" y="501" class="m"></text>
+    <text x="684" y="515" class="v-clients">192.0.2.130</text>
+  </g>
+    <text x="262" y="562" class="s"><tspan class="v-clients b">Clients 20</tspan><tspan class="m">  192.0.2.128/27, gateway .129, owner range .130 to .134</tspan></text>
+    <text x="262" y="578" class="m s">route acceptance off: servers are reached through the gateway, not the tailnet</text>
+  </g>
+  <!-- Wi-Fi 21 -->
+  <g id="seg-21">
+    <rect x="820" y="440" width="360" height="150" rx="6" class="grpd s-wifi"/>
+    <polyline points="910,398 910,452" class="l s-wifi"/>
+    <text x="916" y="428" class="s"><tspan class="b">p23 </tspan><tspan class="v-wifi">U21</tspan></text>
+  <g id="deco">
+    <rect x="830" y="452" width="160" height="92" rx="6" class="boxd"/>
+    <text x="840" y="471" class="name">Deco mesh</text>
+    <text x="840" y="487" class="m">mesh, AP mode</text>
+    <text x="840" y="501" class="m">own app, not UniFi</text>
+    <text x="840" y="515">main unit</text>
+    <text x="840" y="529" class="v-wifi">192.0.2.162 fixed</text>
+  </g>
+    <polyline points="990,498 1002,498" class="l s-wifi"/>
+  <g id="wifi-clients">
+    <rect x="1002" y="452" width="168" height="92" rx="6" class="boxd"/>
+    <text x="1012" y="471" class="name">Wi-Fi clients</text>
+    <text x="1012" y="487" class="m">DHCP .170 to .190</text>
+    <text x="1012" y="501" class="m">laptop, phones, TVs,</text>
+    <text x="1012" y="515" class="m">IoT devices</text>
+    <text x="1012" y="529" class="m">work laptop: internet</text>
+  </g>
+    <text x="832" y="562" class="s"><tspan class="v-wifi b">Wi-Fi 21</tspan><tspan class="m">  192.0.2.160/27, untrusted</tspan></text>
+    <text x="832" y="578" class="m s">the roaming laptop keeps the server route over Tailscale</text>
+  </g>
+  <!-- paths off the gateway -->
+  <g id="paths">
+    <rect x="30" y="612" width="1150" height="136" rx="6" class="panel"/>
+    <text x="44" y="634" class="h">Paths and services</text>
+    <text x="44" y="656" class="b tb">Tailscale</text>
+    <text x="134" y="656" class="m tb">Subnet routers A (node 1) and B (node 2) advertise 192.0.2.0/27 with SNAT on.</text>
+    <text x="44" y="671" class="b tb"></text>
+    <text x="134" y="671" class="m tb">Wi-Fi to both routers UDP 41641 (policy 5, plus a host rule) gives the laptop a direct path.</text>
+    <text x="44" y="686" class="b tb">DNS</text>
+    <text x="134" y="686" class="m tb">VIP 192.0.2.10 on DNS A and B (keepalived, Unbound), listening on all interfaces.</text>
+    <text x="44" y="701" class="b tb"></text>
+    <text x="134" y="701" class="m tb">DHCP hands out the VIP on every segment except Guests, which gets a public ad-blocking resolver.</text>
+    <text x="44" y="716" class="b tb">Cluster</text>
+    <text x="134" y="716" class="m tb">4 Proxmox nodes, quorate, patched 2026-11-15.</text>
+    <text x="44" y="731" class="b tb">Hosts</text>
+    <text x="134" y="731" class="m tb">Each zone allow has a matching host firewall rule (ufw, or DOCKER-USER for a Docker-published port).</text>
+  </g>
+  <!-- legend -->
+  <g id="legend">
+    <rect x="30" y="760" width="1150" height="74" rx="6" class="panel"/>
+    <text x="44" y="782" class="h">Legend</text>
+    <polyline points="44,802 84,802" class="l s-core"/>
+    <text x="92" y="806" class="m tb">link, colour = native VLAN</text>
+    <text x="330" y="806" class="tb"><tspan class="v-clients b">U20</tspan><tspan class="m"> untagged native   </tspan><tspan class="v-lab b">T11</tspan><tspan class="m"> tagged   </tspan><tspan class="b">p17</tspan><tspan class="m"> switch port</tspan></text>
+    <rect x="700" y="794" width="26" height="14" rx="6" class="box"/>
+    <text x="734" y="806" class="m tb">device</text>
+    <rect x="800" y="794" width="26" height="14" rx="6" class="boxd"/>
+    <text x="834" y="806" class="m tb">planned, or not managed by UniFi</text>
+    <circle cx="48" cy="822" r="3.5" class="v-core"/>
+    <text x="58" y="826" class="m tb">guest on Servers</text>
+    <circle cx="190" cy="822" r="3.5" fill="none" class="s-ci" stroke-width="1.2"/>
+    <text x="200" y="826" class="m tb">planned guest, ring colour = its VLAN</text>
+    <text x="520" y="826" class="m tb">'.11' in a guest row = 192.0.2.11 (example)</text>
+  </g>
+  <g id="sources">
+    <rect x="30" y="846" width="1150" height="134" rx="6" class="panel"/>
+    <text x="44" y="868" class="h">Sources and limits</text>
+    <text x="44" y="888" class="m tb">Drawn from the private records of the 2026-11-15 and 2026-11-16 segmentation sitting and the 2026-11-17 follow-up.</text>
+    <text x="44" y="903" class="m tb">Not shown: real addresses, hostnames, VM ids, public IPs, tailnet details, cloud and VPS hosts.</text>
+    <text x="44" y="918" class="m tb">All seven /27 example subnets come from 192.0.2.0/24 (RFC 5737), matching the Phase 2 write-up.</text>
+    <text x="44" y="933" class="m tb">Gateway uses the first host of each /27 (.1, .33, .65, .97, .129, .161, .193).</text>
+  </g>
+  <!-- VLANs -->
+  <g id="vlans">
+    <rect x="1210" y="86" width="560" height="232" rx="6" class="panel"/>
+    <text x="1224" y="108" class="h">VLANs</text>
+    <text x="1756" y="108" class="m s" text-anchor="end">status as of 2026-11-19</text>
+    <text x="1238" y="130" class="tb d">id</text>
+    <text x="1268" y="130" class="tb d">name</text>
+    <text x="1384" y="130" class="tb d">subnet</text>
+    <text x="1514" y="130" class="tb d">status</text>
+    <text x="1580" y="130" class="tb d">members</text>
+    <circle cx="1228" cy="142" r="3.5" class="v-core"/>
+    <text x="1238" y="146" class="tb b v-core">1</text>
+    <text x="1268" y="146" class="tb">Servers</text>
+    <text x="1384" y="146" class="tb m">192.0.2.0/27</text>
+    <text x="1514" y="146" class="tb live">Live</text>
+    <text x="1580" y="146" class="tb m">nodes, services, VIP, routers</text>
+    <circle cx="1228" cy="158" r="3.5" class="v-lab"/>
+    <text x="1238" y="162" class="tb b v-lab">11</text>
+    <text x="1268" y="162" class="tb">Lab services</text>
+    <text x="1384" y="162" class="tb m">192.0.2.32/27</text>
+    <text x="1514" y="162" class="tb m">Unused</text>
+    <text x="1580" y="162" class="tb m">tagged to node 4 p17</text>
+    <circle cx="1228" cy="174" r="3.5" class="v-ci"/>
+    <text x="1238" y="178" class="tb b v-ci">12</text>
+    <text x="1268" y="178" class="tb">CI</text>
+    <text x="1384" y="178" class="tb m">192.0.2.64/27</text>
+    <text x="1514" y="178" class="tb m">Unused</text>
+    <text x="1580" y="178" class="tb m">tagged to node 4</text>
+    <circle cx="1228" cy="190" r="3.5" class="v-agents"/>
+    <text x="1238" y="194" class="tb b v-agents">13</text>
+    <text x="1268" y="194" class="tb">Agents</text>
+    <text x="1384" y="194" class="tb m">192.0.2.96/27</text>
+    <text x="1514" y="194" class="tb m">Unused</text>
+    <text x="1580" y="194" class="tb m">empty</text>
+    <circle cx="1228" cy="206" r="3.5" class="v-clients"/>
+    <text x="1238" y="210" class="tb b v-clients">20</text>
+    <text x="1268" y="210" class="tb">Clients</text>
+    <text x="1384" y="210" class="tb m">192.0.2.128/27</text>
+    <text x="1514" y="210" class="tb live">Live</text>
+    <text x="1580" y="210" class="tb m">4 wired stations</text>
+    <circle cx="1228" cy="222" r="3.5" class="v-wifi"/>
+    <text x="1238" y="226" class="tb b v-wifi">21</text>
+    <text x="1268" y="226" class="tb">Wi-Fi</text>
+    <text x="1384" y="226" class="tb m">192.0.2.160/27</text>
+    <text x="1514" y="226" class="tb live">Live</text>
+    <text x="1580" y="226" class="tb m">mesh, Wi-Fi clients</text>
+    <circle cx="1228" cy="238" r="3.5" class="v-guests"/>
+    <text x="1238" y="242" class="tb b v-guests">30</text>
+    <text x="1268" y="242" class="tb">Guests</text>
+    <text x="1384" y="242" class="tb m">192.0.2.192/27</text>
+    <text x="1514" y="242" class="tb m">Unused</text>
+    <text x="1580" y="242" class="tb m">internet only, public DNS</text>
+    <text x="1224" y="292" class="d s">VLAN ids are examples, as in the netlab Phase 2 write-up. One network per zone; the</text>
+    <text x="1224" y="306" class="d s">server network is alone in Internal. Subnets match the Phase 2 /27 example plan.</text>
+  </g>
+  <!-- switch ports -->
+  <g id="ports">
+    <rect x="1210" y="330" width="560" height="258" rx="6" class="panel"/>
+    <text x="1224" y="352" class="h">USW-24-PoE ports</text>
+    <text x="1224" y="374" class="tb d">port</text>
+    <text x="1270" y="374" class="tb d">native</text>
+    <text x="1344" y="374" class="tb d">tagged</text>
+    <text x="1420" y="374" class="tb d">device</text>
+    <text x="1604" y="374" class="tb d">address</text>
+    <text x="1224" y="390" class="tb b">15</text>
+    <text x="1270" y="390" class="tb v-clients">20 Clients</text>
+    <text x="1344" y="390" class="tb m">n/r</text>
+    <text x="1420" y="390" class="tb">station 2</text>
+    <text x="1604" y="390" class="tb m">192.0.2.131</text>
+    <text x="1224" y="406" class="tb b">16</text>
+    <text x="1270" y="406" class="tb v-clients">20 Clients</text>
+    <text x="1344" y="406" class="tb m">n/r</text>
+    <text x="1420" y="406" class="tb">station 3</text>
+    <text x="1604" y="406" class="tb m">192.0.2.132</text>
+    <text x="1224" y="422" class="tb b">17</text>
+    <text x="1270" y="422" class="tb v-core">1 Servers</text>
+    <text x="1344" y="422" class="tb m">11, 12 only</text>
+    <text x="1420" y="422" class="tb">node 4</text>
+    <text x="1604" y="422" class="tb m">192.0.2.6</text>
+    <text x="1224" y="438" class="tb b">18</text>
+    <text x="1270" y="438" class="tb v-clients">20 Clients</text>
+    <text x="1344" y="438" class="tb m">n/r</text>
+    <text x="1420" y="438" class="tb">station 4</text>
+    <text x="1604" y="438" class="tb m">192.0.2.133</text>
+    <text x="1224" y="454" class="tb b">19</text>
+    <text x="1270" y="454" class="tb v-core">1 Servers</text>
+    <text x="1344" y="454" class="tb m">n/r</text>
+    <text x="1420" y="454" class="tb">node 3, backup server</text>
+    <text x="1604" y="454" class="tb m">.5, .22</text>
+    <text x="1224" y="470" class="tb b">20</text>
+    <text x="1270" y="470" class="tb v-clients">20 Clients</text>
+    <text x="1344" y="470" class="tb m">n/r</text>
+    <text x="1420" y="470" class="tb">admin station</text>
+    <text x="1604" y="470" class="tb m">192.0.2.130</text>
+    <text x="1224" y="486" class="tb b">21</text>
+    <text x="1270" y="486" class="tb v-core">1 Servers</text>
+    <text x="1344" y="486" class="tb m">n/r</text>
+    <text x="1420" y="486" class="tb">node 1 and 5 guests</text>
+    <text x="1604" y="486" class="tb m">.3</text>
+    <text x="1224" y="502" class="tb b">22</text>
+    <text x="1270" y="502" class="tb v-core">1 Servers</text>
+    <text x="1344" y="502" class="tb m">n/r</text>
+    <text x="1420" y="502" class="tb">node 2 and 6 guests</text>
+    <text x="1604" y="502" class="tb m">.4</text>
+    <text x="1224" y="518" class="tb b">23</text>
+    <text x="1270" y="518" class="tb v-wifi">21 Wi-Fi</text>
+    <text x="1344" y="518" class="tb m">n/r</text>
+    <text x="1420" y="518" class="tb">Wi-Fi mesh uplink</text>
+    <text x="1604" y="518" class="tb m">192.0.2.162</text>
+    <text x="1224" y="534" class="tb b">1-14</text>
+    <text x="1270" y="534" class="tb m">free</text>
+    <text x="1344" y="534" class="tb m"></text>
+    <text x="1420" y="534" class="tb"></text>
+    <text x="1604" y="534" class="tb m"></text>
+    <text x="1224" y="554" class="d s">n/r: not recorded.</text>
+    <text x="1224" y="568" class="d s">Uplink to the gateway: port not recorded.</text>
+  </g>
+  <!-- firewall -->
+  <g id="policy">
+    <rect x="1210" y="600" width="560" height="380" rx="6" class="panel"/>
+    <text x="1224" y="622" class="h">Zone firewall policies (14)</text>
+    <text x="1224" y="642" class="m tb">defaults: custom &gt; Internal block, Internal &gt; custom block, custom &gt; custom</text>
+    <text x="1224" y="656" class="m tb">block, custom &gt; External allow, custom &gt; Gateway allow</text>
+    <text x="1224" y="680" class="tb d">#</text>
+    <text x="1246" y="680" class="tb d">policy</text>
+    <text x="1374" y="680" class="tb d">from &gt; to</text>
+    <text x="1576" y="680" class="tb d">ports</text>
+    <text x="1722" y="680" class="tb d">state</text>
+    <text x="1224" y="695" class="tb d">1</text>
+    <text x="1246" y="695" class="tb">Clients DNS</text>
+    <text x="1374" y="695" class="tb m">Clients &gt; DNS, Servers</text>
+    <text x="1576" y="695" class="tb m">53</text>
+    <text x="1722" y="695" class="tb live">on</text>
+    <text x="1224" y="710" class="tb d">2</text>
+    <text x="1246" y="710" class="tb">WiFi DNS</text>
+    <text x="1374" y="710" class="tb m">WiFi &gt; DNS, Servers</text>
+    <text x="1576" y="710" class="tb m">53</text>
+    <text x="1722" y="710" class="tb live">on</text>
+    <text x="1224" y="725" class="tb d">3</text>
+    <text x="1246" y="725" class="tb">Clients proxy</text>
+    <text x="1374" y="725" class="tb m">Clients &gt; proxy</text>
+    <text x="1576" y="725" class="tb m">tcp 443</text>
+    <text x="1722" y="725" class="tb live">on</text>
+    <text x="1224" y="740" class="tb d">4</text>
+    <text x="1246" y="740" class="tb">Owner admin</text>
+    <text x="1374" y="740" class="tb m">owner range &gt; Servers</text>
+    <text x="1576" y="740" class="tb m">tcp 22 git 8006 8007</text>
+    <text x="1722" y="740" class="tb live">on</text>
+    <text x="1224" y="755" class="tb d">5</text>
+    <text x="1246" y="755" class="tb">WiFi Tailscale</text>
+    <text x="1374" y="755" class="tb m">WiFi &gt; routers A, B</text>
+    <text x="1576" y="755" class="tb m">udp 41641</text>
+    <text x="1722" y="755" class="tb live">on</text>
+    <text x="1224" y="770" class="tb d">6</text>
+    <text x="1246" y="770" class="tb">Temporary</text>
+    <text x="1374" y="770" class="tb m">old admin address &gt; Clients</text>
+    <text x="1576" y="770" class="tb m"></text>
+    <text x="1722" y="770" class="tb plan">paused</text>
+    <text x="1224" y="785" class="tb d">7</text>
+    <text x="1246" y="785" class="tb">WiFi gw admin</text>
+    <text x="1374" y="785" class="tb m">WiFi &gt; gateway</text>
+    <text x="1576" y="785" class="tb m">22 80 443</text>
+    <text x="1722" y="785" class="tb live">block</text>
+    <text x="1224" y="800" class="tb d">8</text>
+    <text x="1246" y="800" class="tb">Guests gw admin</text>
+    <text x="1374" y="800" class="tb m">Guests &gt; gateway</text>
+    <text x="1576" y="800" class="tb m">22 80 443</text>
+    <text x="1722" y="800" class="tb live">block</text>
+    <text x="1224" y="815" class="tb d">9</text>
+    <text x="1246" y="815" class="tb">Clients remote desk</text>
+    <text x="1374" y="815" class="tb m">Clients &gt; remote desktop</text>
+    <text x="1576" y="815" class="tb m">tcp/udp 21115-21119</text>
+    <text x="1722" y="815" class="tb live">on</text>
+    <text x="1224" y="830" class="tb d">10</text>
+    <text x="1246" y="830" class="tb">Lab DNS</text>
+    <text x="1374" y="830" class="tb m">Lab &gt; DNS VIP</text>
+    <text x="1576" y="830" class="tb m">tcp/udp 53</text>
+    <text x="1722" y="830" class="tb live">on</text>
+    <text x="1224" y="845" class="tb d">11</text>
+    <text x="1246" y="845" class="tb">Runner to model</text>
+    <text x="1374" y="845" class="tb m">CI runner &gt; admin station</text>
+    <text x="1576" y="845" class="tb m">tcp 11434</text>
+    <text x="1722" y="845" class="tb live">on</text>
+    <text x="1224" y="860" class="tb d">12</text>
+    <text x="1246" y="860" class="tb">Lab gw admin</text>
+    <text x="1374" y="860" class="tb m">Lab &gt; gateway</text>
+    <text x="1576" y="860" class="tb m">22 80 443</text>
+    <text x="1722" y="860" class="tb live">block</text>
+    <text x="1224" y="875" class="tb d">13</text>
+    <text x="1246" y="875" class="tb">CI gw admin</text>
+    <text x="1374" y="875" class="tb m">CI &gt; gateway</text>
+    <text x="1576" y="875" class="tb m">22 80 443</text>
+    <text x="1722" y="875" class="tb live">block</text>
+    <text x="1224" y="890" class="tb d">14</text>
+    <text x="1246" y="890" class="tb">Agents gw admin</text>
+    <text x="1374" y="890" class="tb m">Agents &gt; gateway</text>
+    <text x="1576" y="890" class="tb m">22 80 443</text>
+    <text x="1722" y="890" class="tb live">block</text>
+    <text x="1224" y="913" class="m s">Rule for new flows: one named, narrow policy each. One source,</text>
+    <text x="1224" y="927" class="m s">one destination, the exact ports. No zone-wide allow.</text>
+    <text x="1224" y="941" class="d s">Policies 1 to 9 from 2026-11-15/16; 10 to 14 from 2026-11-17.</text>
+  </g>
+</svg>

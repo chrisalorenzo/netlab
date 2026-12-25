@@ -4,7 +4,7 @@
 ![Phase](https://img.shields.io/badge/Phase-1%20Managed%20Cutover-purple)
 ![Docs](https://img.shields.io/badge/Docs-Portfolio%20Ready-informational)
 
-## Physical, Logical, DNS, and Monitoring Diagram References
+## Physical, DNS, and Monitoring Paths
 
 ---
 
@@ -13,25 +13,6 @@
 These text diagrams record the historical Phase 1 ER605 and Omada cutover before the 2026-09-27 UniFi refresh. The [current UniFi topology](../../diagrams/current-topology.md) shows the later network core.
 
 The diagrams should make the network easy to understand without requiring access to the actual environment.
-
----
-
-## PNG Exports (Not Tracked)
-
-The inline physical, DNS, and monitoring diagrams below are available. The PNG exports listed here are not tracked in this repository.
-
-| Diagram | Status | Purpose |
-|---|---:|---|
-| `diagrams/phase-1-managed-network-cutover/physical-topology.png` | Not tracked | Shows ISP handoff, AT&T Gateway, ER605, managed switch, APs, and infrastructure devices. |
-| `diagrams/phase-1-managed-network-cutover/logical-topology.png` | Not tracked | Shows routing, DNS, DHCP, monitoring, and management relationships. |
-| `diagrams/phase-1-managed-network-cutover/dns-resolution-flow.png` | Not tracked | Shows client DNS path through Pi-hole VIP, active Pi-hole node, and Unbound. |
-| `diagrams/phase-1-managed-network-cutover/monitoring-flow.png` | Not tracked | Shows Prometheus, Grafana, Alertmanager, and alerting flow. |
-
----
-
-## Diagram Gallery
-
-The inline diagrams below record the historical Phase 1 cutover.
 
 ---
 
@@ -88,12 +69,4 @@ Grafana Dashboards
 Alertmanager
    |
 Discord Alerts
-```
-
----
-
-## Diagram Folder
-
-```text
-diagrams/phase-1-managed-network-cutover/
 ```
