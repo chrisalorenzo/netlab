@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Zone matrix and allowed flows, Phase 2</title>
+  <desc id="dsc">Phase 2 VLAN segmentation of a home lab. Left: the Clients, untrusted Wi-Fi, Guests and empty Lab, CI and Agents segments. Middle: the zone-based firewall on the gateway. Right: the services on the Servers segment that each narrow allow reaches. Below: the zone matrix and the list of narrow allows. Example VLAN ids and RFC 5737 example addresses.</desc>
+  <defs>
+    <style>
+    .bg { fill: #0d1117; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .boxd { fill: #0d1117; stroke: #6e7681; stroke-width: 1; stroke-dasharray: 4 3; }
+    .panel { fill: #11161d; stroke: #30363d; stroke-width: 1; }
+    .fw { fill: #11161d; stroke: #6e7681; stroke-width: 1; }
+    .rule { stroke: #30363d; stroke-width: 1; }
+    .l { fill: none; stroke-width: 1.5; }
+    .lp { stroke-dasharray: 5 4; }
+    text { font-family: 'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace; font-size: 11px; fill: #e6edf3; }
+    .title { font-size: 20px; font-weight: 700; }
+    .name { font-size: 13px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; }
+    .m { fill: #8b949e; }
+    .d { fill: #6e7681; }
+    .s { font-size: 10px; }
+    .tb { font-size: 10.5px; }
+    .b { font-weight: 700; }
+    .x { stroke: #e6edf3; stroke-width: 1.5; }
+    .v-servers { fill: #58a6ff; }
+    .s-servers { stroke: #58a6ff; }
+    .v-lab { fill: #bc8cff; }
+    .s-lab { stroke: #bc8cff; }
+    .v-ci { fill: #f778ba; }
+    .s-ci { stroke: #f778ba; }
+    .v-agents { fill: #39c5cf; }
+    .s-agents { stroke: #39c5cf; }
+    .v-clients { fill: #3fb950; }
+    .s-clients { stroke: #3fb950; }
+    .v-wifi { fill: #d29922; }
+    .s-wifi { stroke: #d29922; }
+    .v-guests { fill: #f85149; }
+    .s-guests { stroke: #f85149; }
+    </style>
+  </defs>
+  <rect width="1500" height="950" class="bg"/>
+    <text x="30" y="42" class="title">Zone matrix and allowed flows, Phase 2</text>
+    <text x="30" y="64" class="m">State after the first sitting (2026-11-16). Example VLAN ids and RFC 5737 addresses; neither matches the real plan.</text>
+  <!-- gateway zone firewall -->
+  <g id="firewall">
+    <rect x="560" y="96" width="200" height="420" rx="6" class="fw"/>
+    <text x="574" y="424" class="name">UDM Pro</text>
+    <text x="574" y="440" class="m">zone-based firewall</text>
+    <text x="574" y="454" class="m">between zones: block</text>
+    <text x="574" y="468" class="m">unless a policy allows</text>
+    <text x="574" y="500" class="d">every zone: internet</text>
+  </g>
+  <!-- sources -->
+  <g id="seg-clients">
+    <rect x="30" y="96" width="300" height="118" rx="6" class="box" style="stroke:#3fb950;stroke-opacity:0.6"/>
+    <circle cx="44" cy="111" r="3.5" class="v-clients"/>
+    <text x="54" y="115" class="name">Clients</text>
+    <text x="40" y="131" class="m">VLAN 20  192.0.2.128/27</text>
+    <text x="40" y="145" class="m">gateway 192.0.2.129</text>
+    <text x="40" y="159" class="m">wired owner stations,</text>
+    <text x="40" y="173" class="m">owner range .130 to .134</text>
+  </g>
+  <g id="seg-wifi">
+    <rect x="30" y="236" width="300" height="90" rx="6" class="box" style="stroke:#d29922;stroke-opacity:0.6"/>
+    <circle cx="44" cy="251" r="3.5" class="v-wifi"/>
+    <text x="54" y="255" class="name">Untrusted Wi-Fi</text>
+    <text x="40" y="271" class="m">VLAN 21  192.0.2.160/27</text>
+    <text x="40" y="285" class="m">the whole current mesh</text>
+    <text x="40" y="299" class="m">and every device on it</text>
+  </g>
+  <g id="seg-guests">
+    <rect x="30" y="348" width="300" height="62" rx="6" class="box" style="stroke:#f85149;stroke-opacity:0.6"/>
+    <circle cx="44" cy="363" r="3.5" class="v-guests"/>
+    <text x="54" y="367" class="name">Guests</text>
+    <text x="40" y="383" class="m">VLAN 30  192.0.2.192/27</text>
+    <text x="40" y="397" class="m">empty; internet only</text>
+  </g>
+  <g id="seg-empty">
+    <rect x="30" y="432" width="300" height="84" rx="6" class="boxd"/>
+    <circle cx="44" cy="448" r="3.5" class="v-lab"/>
+    <text x="54" y="452" class="b tb">Lab services  VLAN 11  192.0.2.32/27</text>
+    <circle cx="44" cy="464" r="3.5" class="v-ci"/>
+    <text x="54" y="468" class="b tb">CI  VLAN 12  192.0.2.64/27</text>
+    <circle cx="44" cy="480" r="3.5" class="v-agents"/>
+    <text x="54" y="484" class="b tb">Agents  VLAN 13  192.0.2.96/27</text>
+    <text x="40" y="506" class="m s">empty; policies written at first move-in</text>
+  </g>
+  <!-- targets on Servers -->
+  <g id="seg-servers">
+    <rect x="1030" y="96" width="440" height="420" rx="6" class="panel" style="stroke:#58a6ff;stroke-opacity:0.6"/>
+    <circle cx="1044" cy="111" r="3.5" class="v-servers"/>
+    <text x="1054" y="115" class="name">Servers  untagged  192.0.2.0/27</text>
+    <text x="1044" y="131" class="m">gateway built-in Internal zone, alone</text>
+  </g>
+  <g id="t-dns">
+    <rect x="1080" y="146" width="370" height="50" rx="6" class="box"/>
+    <text x="1090" y="165" class="name">DNS resolver</text>
+    <text x="1090" y="181" class="m">VIP 192.0.2.10 on the DNS pair</text>
+  </g>
+  <g id="t-proxy">
+    <rect x="1080" y="210" width="370" height="50" rx="6" class="box"/>
+    <text x="1090" y="229" class="name">Reverse proxy</text>
+    <text x="1090" y="245" class="m">one entry point for web services</text>
+  </g>
+  <g id="t-rd">
+    <rect x="1080" y="274" width="370" height="50" rx="6" class="box"/>
+    <text x="1090" y="293" class="name">Remote desktop server</text>
+    <text x="1090" y="309" class="m">self-hosted relay</text>
+  </g>
+  <g id="t-all">
+    <rect x="1080" y="338" width="370" height="50" rx="6" class="box"/>
+    <text x="1090" y="357" class="name">All servers, admin ports</text>
+    <text x="1090" y="373" class="m">SSH, git SSH, two web consoles</text>
+  </g>
+  <g id="t-rt">
+    <rect x="1080" y="402" width="370" height="50" rx="6" class="box"/>
+    <text x="1090" y="421" class="name">Subnet routers A and B</text>
+    <text x="1090" y="437" class="m">VPN transport only</text>
+  </g>
+  <!-- narrow allows -->
+  <g id="flows">
+    <polyline points="330,114 800,114 800,160 1080,160" class="l s-clients"/>
+    <text x="340" y="110" class="s">1  53 tcp udp</text>
+    <polyline points="330,136 830,136 830,222 1080,222" class="l s-clients"/>
+    <text x="340" y="132" class="s">3  443 tcp</text>
+    <polyline points="330,158 860,158 860,286 1080,286" class="l s-clients"/>
+    <text x="340" y="154" class="s">6  21115 to 21119</text>
+    <polyline points="330,180 890,180 890,350 1080,350" class="l s-clients"/>
+    <text x="340" y="176" class="s">4  admin ports, owner range</text>
+    <polyline points="330,256 920,256 920,180 1080,180" class="l s-wifi"/>
+    <text x="340" y="252" class="s">2  53 tcp udp</text>
+    <polyline points="330,280 950,280 950,414 1080,414" class="l s-wifi"/>
+    <text x="340" y="276" class="s">5  41641 udp</text>
+    <polyline points="330,304 640,304" class="l s-wifi"/>
+    <line x1="634" y1="298" x2="646" y2="310" class="x"/><line x1="634" y1="310" x2="646" y2="298" class="x"/>
+    <text x="340" y="300" class="s">7  gateway admin 22 80 443</text>
+    <text x="654" y="308" class="b tb">block</text>
+    <polyline points="330,380 640,380" class="l s-guests"/>
+    <line x1="634" y1="374" x2="646" y2="386" class="x"/><line x1="634" y1="386" x2="646" y2="374" class="x"/>
+    <text x="340" y="376" class="s">7  gateway admin 22 80 443</text>
+    <text x="654" y="384" class="b tb">block</text>
+    <polyline points="1100,516 1100,532 16,532 16,200 30,200" class="l lp s-servers"/>
+    <text x="1110" y="528" class="d s">8  old admin station to Clients, paused</text>
+  </g>
+  <!-- zone matrix -->
+  <g id="matrix">
+    <rect x="30" y="548" width="1440" height="190" rx="6" class="panel"/>
+    <text x="44" y="570" class="h">Zone matrix  (row = from, column = to)</text>
+    <text x="44" y="594" class="b tb"></text>
+    <text x="220" y="594" class="b tb">Servers</text>
+    <text x="420" y="594" class="b tb">Lab, CI, Agents</text>
+    <text x="560" y="594" class="b tb">Clients</text>
+    <text x="760" y="594" class="b tb">Untrusted Wi-Fi</text>
+    <text x="900" y="594" class="b tb">Guests</text>
+    <text x="1040" y="594" class="b tb">Gateway admin</text>
+    <text x="1220" y="594" class="b tb">Internet</text>
+    <line x1="44" y1="602" x2="1456" y2="602" class="rule"/>
+    <circle cx="48" cy="616" r="3.5" class="v-servers"/>
+    <text x="58" y="620" class="b tb">Servers</text>
+    <text x="220" y="620" class="tb">allow</text>
+    <text x="420" y="620" class="tb m">block</text>
+    <text x="560" y="620" class="tb m">block, 8 paused</text>
+    <text x="760" y="620" class="tb m">block</text>
+    <text x="900" y="620" class="tb m">block</text>
+    <text x="1040" y="620" class="tb m">default</text>
+    <text x="1220" y="620" class="tb">allow</text>
+    <circle cx="48" cy="636" r="3.5" class="v-clients"/>
+    <text x="58" y="640" class="b tb">Clients</text>
+    <text x="220" y="640" class="tb">allows 1 3 4 6</text>
+    <text x="420" y="640" class="tb m">block</text>
+    <text x="560" y="640" class="tb">allow</text>
+    <text x="760" y="640" class="tb m">block</text>
+    <text x="900" y="640" class="tb m">block</text>
+    <text x="1040" y="640" class="tb m">default</text>
+    <text x="1220" y="640" class="tb">allow</text>
+    <circle cx="48" cy="656" r="3.5" class="v-wifi"/>
+    <text x="58" y="660" class="b tb">Untrusted Wi-Fi</text>
+    <text x="220" y="660" class="tb">allows 2 5</text>
+    <text x="420" y="660" class="tb m">block</text>
+    <text x="560" y="660" class="tb m">block</text>
+    <text x="760" y="660" class="tb">allow</text>
+    <text x="900" y="660" class="tb m">block</text>
+    <text x="1040" y="660" class="tb">7 block</text>
+    <text x="1220" y="660" class="tb">allow</text>
+    <circle cx="48" cy="676" r="3.5" class="v-guests"/>
+    <text x="58" y="680" class="b tb">Guests</text>
+    <text x="220" y="680" class="tb m">block</text>
+    <text x="420" y="680" class="tb m">block</text>
+    <text x="560" y="680" class="tb m">block</text>
+    <text x="760" y="680" class="tb m">block</text>
+    <text x="900" y="680" class="tb">allow</text>
+    <text x="1040" y="680" class="tb">7 block</text>
+    <text x="1220" y="680" class="tb">allow</text>
+    <circle cx="48" cy="696" r="3.5" class="v-lab"/>
+    <text x="58" y="700" class="b tb">Lab, CI, Agents</text>
+    <text x="220" y="700" class="tb d">not written</text>
+    <text x="420" y="700" class="tb d">not written</text>
+    <text x="560" y="700" class="tb m">block</text>
+    <text x="760" y="700" class="tb m">block</text>
+    <text x="900" y="700" class="tb m">block</text>
+    <text x="1040" y="700" class="tb m">default</text>
+    <text x="1220" y="700" class="tb">allow</text>
+    <text x="44" y="726" class="d s">default: the gateway's built-in rule, no policy written. Not written: the segments are empty.</text>
+  </g>
+  <!-- narrow allows list -->
+  <g id="policies">
+    <rect x="30" y="754" width="1440" height="170" rx="6" class="panel"/>
+    <text x="44" y="776" class="h">Narrow allows  (one source, one destination, exact ports)</text>
+    <text x="44" y="798" class="tb">1</text>
+    <text x="74" y="798" class="tb">Clients</text>
+    <text x="300" y="798" class="tb">DNS resolver</text>
+    <text x="500" y="798" class="tb">53 tcp udp</text>
+    <text x="680" y="798" class="tb m">name resolution</text>
+    <text x="44" y="813" class="tb">2</text>
+    <text x="74" y="813" class="tb">Untrusted Wi-Fi</text>
+    <text x="300" y="813" class="tb">DNS resolver</text>
+    <text x="500" y="813" class="tb">53 tcp udp</text>
+    <text x="680" y="813" class="tb m">name resolution</text>
+    <text x="44" y="828" class="tb">3</text>
+    <text x="74" y="828" class="tb">Clients</text>
+    <text x="300" y="828" class="tb">reverse proxy</text>
+    <text x="500" y="828" class="tb">443 tcp</text>
+    <text x="680" y="828" class="tb m">web services through one entry point</text>
+    <text x="44" y="843" class="tb">4</text>
+    <text x="74" y="843" class="tb">owner range, five stations</text>
+    <text x="300" y="843" class="tb">Servers</text>
+    <text x="500" y="843" class="tb">admin ports</text>
+    <text x="680" y="843" class="tb m">SSH, git SSH, hypervisor and backup consoles</text>
+    <text x="44" y="858" class="tb">5</text>
+    <text x="74" y="858" class="tb">Untrusted Wi-Fi</text>
+    <text x="300" y="858" class="tb">subnet routers A, B</text>
+    <text x="500" y="858" class="tb">41641 udp</text>
+    <text x="680" y="858" class="tb m">direct tunnels for a roaming laptop</text>
+    <text x="44" y="873" class="tb">6</text>
+    <text x="74" y="873" class="tb">Clients</text>
+    <text x="300" y="873" class="tb">remote desktop server</text>
+    <text x="500" y="873" class="tb">21115 to 21119</text>
+    <text x="680" y="873" class="tb m">self-hosted remote desktop</text>
+    <text x="44" y="888" class="tb">7</text>
+    <text x="74" y="888" class="tb">Wi-Fi, Guests</text>
+    <text x="300" y="888" class="tb">gateway</text>
+    <text x="500" y="888" class="tb">22 80 443 block</text>
+    <text x="680" y="888" class="tb m">no router admin from untrusted segments</text>
+    <text x="44" y="903" class="tb">8</text>
+    <text x="74" y="903" class="tb">old admin station</text>
+    <text x="300" y="903" class="tb">Clients</text>
+    <text x="500" y="903" class="tb">temporary</text>
+    <text x="680" y="903" class="tb m">bridge during the move; paused</text>
+    <text x="1456" y="910" class="d s" text-anchor="end">Each allow also needs a matching host firewall rule on the server it reaches.</text>
+  </g>
+</svg>

@@ -14,13 +14,14 @@ This folder contains architecture diagrams for the managed network infrastructur
 
 | Diagram | Status |
 |---|---:|
-| [Current Topology (UniFi, servers segment)](current-topology.md) | Done |
+| [Current Topology (UniFi, segmented, 2026-11-19)](current-topology.md) | Done |
 | [Phase 1 Diagrams (ER605 and Omada, historical)](../docs/phase-1-managed-network-cutover/diagrams.md) | Done |
-| [Phase 2 - VLAN Segmentation Design](../docs/phase-2-vlan-segmentation/overview.md#logical-design) | Done |
+| [Phase 2 - Zone Matrix and Allowed Flows](phase-2-zone-matrix.svg), in the [design](../docs/phase-2-vlan-segmentation/overview.md#logical-design) | Done |
 | Phase 3 - Firewall Policy Flow | Planned |
 
-Diagrams are authored as Mermaid inside Markdown so they render on GitHub,
-stay in version control, and can be edited without a drawing tool.
+New diagrams are hand-written SVG files: they render on GitHub and Forgejo,
+diff as text in version control, and need no drawing tool. The Phase 1
+diagrams are plain text inside Markdown.
 
 ## Notes
 

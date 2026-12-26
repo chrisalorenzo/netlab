@@ -70,23 +70,9 @@ Each gateway allow also needs a matching host firewall rule on the server it rea
 
 ## Logical Design
 
-```mermaid
-flowchart LR
-    NET["Internet"]
-    GW["UDM Pro<br/>zone-based firewall"]
-    SRV["Servers<br/>DNS, proxy, routers, hypervisors"]
-    CLI["Clients<br/>wired owner stations"]
-    WIFI["Untrusted Wi-Fi<br/>current mesh"]
-    GST["Guests"]
-    LAB["Lab services, CI, Agents<br/>empty"]
+![Zone matrix and allowed flows, Phase 2](../../diagrams/phase-2-zone-matrix.svg)
 
-    GW --- NET
-    CLI -->|"DNS, 443 to proxy, remote desktop, admin ports"| GW
-    WIFI -->|"DNS, UDP 41641 to routers"| GW
-    GST -->|"internet only"| GW
-    GW --> SRV
-    GW -.- LAB
-```
+Each line is one narrow allow, numbered as in the table above. The two crosses are policy 7. The dashed line is the paused bridge, policy 8. The [network map](../../diagrams/current-topology.md) shows the same segments with switch ports.
 
 ---
 
