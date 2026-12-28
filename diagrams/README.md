@@ -17,6 +17,7 @@ This folder contains architecture diagrams for the managed network infrastructur
 | [Current Topology (UniFi, segmented, 2026-11-19)](current-topology.md) | Done |
 | [Phase 1 Diagrams (ER605 and Omada, historical)](../docs/phase-1-managed-network-cutover/diagrams.md) | Done |
 | [Phase 2 - Zone Matrix and Allowed Flows](phase-2-zone-matrix.svg), in the [design](../docs/phase-2-vlan-segmentation/overview.md#logical-design) | Done |
+| Network map, one chosen device: [dark](network-map-dark.png), [light](network-map-light.png) | Done |
 | Phase 3 - Firewall Policy Flow | Planned |
 
 New diagrams are hand-written SVG files: they render on GitHub and Forgejo,

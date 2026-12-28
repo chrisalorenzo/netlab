@@ -40,15 +40,15 @@ Moving servers into their segments, and the trusted and guest SSIDs on a new acc
 
 | Area | Result |
 |---|---:|
-| Networks and zones created | ✅ Complete |
-| Zone policies for DNS, proxy, admin, VPN transport, remote desktop | ✅ Complete |
-| DNS answering routed segments | ✅ Complete |
-| Canary station moved and tested | ✅ Complete |
-| Remaining wired stations moved | ✅ Complete |
-| Wi-Fi mesh moved to the untrusted Wi-Fi segment | ✅ Complete |
-| Admin station moved last | ✅ Complete |
-| Servers moved into Lab services, CI and Agents | ⏳ Planned |
-| Trusted and guest SSIDs on the new access point | ⏳ Planned (Phase 4) |
-| Rollback required | ❌ No |
+| Networks and zones created | Complete |
+| Zone policies for DNS, proxy, admin, VPN transport, remote desktop | Complete |
+| DNS answering routed segments | Complete |
+| Canary station moved and tested | Complete |
+| Remaining wired stations moved | Complete |
+| Wi-Fi mesh moved to the untrusted Wi-Fi segment | Complete |
+| Admin station moved last | Complete |
+| Servers moved into Lab services, CI and Agents | Planned |
+| Trusted and guest SSIDs on the new access point | Planned (Phase 4) |
+| Rollback required | No |
 
 All addresses in these documents are examples. They do not match the real plan.

@@ -71,6 +71,13 @@ Instead of only documenting a working home network, this project focuses on the 
 
 ## Current Architecture Overview
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="diagrams/network-map-light.png">
+  <img src="diagrams/network-map-dark.png" alt="Clients, untrusted Wi-Fi, the UDM Pro and eight server roles. The phone is chosen: DNS and the subnet routers are allowed, Proxmox is stopped." width="100%">
+</picture>
+
+The picture shows what a phone on the untrusted Wi-Fi may open. DNS is allowed by policy 2 and the subnet routers by policy 5. Proxmox has no policy, so the zone firewall stops it. The policies are in the [Phase 2 design](docs/phase-2-vlan-segmentation/overview.md#logical-design). Addresses are RFC 5737 examples.
+
 The [network map](diagrams/current-topology.md) shows every switch port with
 its native and tagged VLAN, the segments and the zone policies. The
 [zone matrix](diagrams/phase-2-zone-matrix.svg) shows which flows cross

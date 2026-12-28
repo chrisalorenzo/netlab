@@ -23,18 +23,18 @@ The current network core is a UniFi UDM Pro and USW-24-PoE, with Deco nodes in A
 
 | Area | Status | Notes |
 |---|---:|---|
-| ER605 router cutover | ✅ Complete | Historical Phase 1 cutover, replaced by UniFi on 2026-09-27 |
-| Managed switch integration | ✅ Complete | Historical TL-SG2210P integration, replaced by USW-24-PoE |
-| UniFi hardware refresh | ✅ Complete | UDM Pro and USW-24-PoE form the current network core |
-| Deco AP mode migration | ✅ Complete | Deco mesh is no longer acting as the router |
-| DNS validation | ✅ Complete | Pi-hole HA DNS path remained operational |
-| DHCP validation | ✅ Complete | Clients received valid leases |
-| Internet validation | ✅ Complete | Wired and wireless clients had internet access |
-| Proxmox service validation | ✅ Complete | Proxmox-hosted services remained reachable |
-| Monitoring validation | ✅ Complete | Grafana and Prometheus remained available |
-| Remote access validation | ✅ Complete | Remote management path remained functional |
-| Phase 2 segments and zones | ✅ Complete | Seven segments, one zone each, blocked between zones by default |
-| Phase 2 station and Wi-Fi moves | ✅ Complete | Canary, wired stations, Deco mesh, admin station last |
+| ER605 router cutover | Complete | Historical Phase 1 cutover, replaced by UniFi on 2026-09-27 |
+| Managed switch integration | Complete | Historical TL-SG2210P integration, replaced by USW-24-PoE |
+| UniFi hardware refresh | Complete | UDM Pro and USW-24-PoE form the current network core |
+| Deco AP mode migration | Complete | Deco mesh is no longer acting as the router |
+| DNS validation | Complete | Pi-hole HA DNS path remained operational |
+| DHCP validation | Complete | Clients received valid leases |
+| Internet validation | Complete | Wired and wireless clients had internet access |
+| Proxmox service validation | Complete | Proxmox-hosted services remained reachable |
+| Monitoring validation | Complete | Grafana and Prometheus remained available |
+| Remote access validation | Complete | Remote management path remained functional |
+| Phase 2 segments and zones | Complete | Seven segments, one zone each, blocked between zones by default |
+| Phase 2 station and Wi-Fi moves | Complete | Canary, wired stations, Deco mesh, admin station last |
 
 ---
 
@@ -96,13 +96,13 @@ This keeps the project clean:
 
 | Task | Status |
 |---|---:|
-| Add current physical topology diagram | ✅ Complete |
-| Add final logical topology diagram | ⏳ Pending |
-| Add sanitized Phase 1 Omada screenshots | ✅ Complete |
-| Add switch port mapping | ⏳ Pending |
-| Start VLAN/subnet design | ✅ Complete |
-| Build firewall policy matrix | ✅ Complete (base zone matrix) |
-| Add redacted Phase 2 screenshots | ⏳ Pending |
+| Add current physical topology diagram | Complete |
+| Add final logical topology diagram | Pending |
+| Add sanitized Phase 1 Omada screenshots | Complete |
+| Add switch port mapping | Pending |
+| Start VLAN/subnet design | Complete |
+| Build firewall policy matrix | Complete (base zone matrix) |
+| Add redacted Phase 2 screenshots | Pending |
 
 ---
 
