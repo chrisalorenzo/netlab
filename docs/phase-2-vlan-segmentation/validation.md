@@ -35,16 +35,16 @@ On Windows: `tracert -d -h 1 192.0.2.5`.
 
 | Test | From | Result |
 |---|---|---|
-| Address on the new segment | Each wired station | ✅ Passed |
-| DNS answers | Each wired station | ✅ Passed |
-| HTTPS to the reverse proxy | Each wired station | ✅ Passed |
-| Prometheus port, must be blocked | Each wired station | ✅ Timed out |
-| Hypervisor console | Owner station | ✅ Reachable |
-| Core traffic leaves over the wired interface, not the tunnel | Two stations, after route acceptance was turned off | ✅ Passed |
-| First hop is the Clients gateway | Admin station | ✅ Passed |
-| SSH to a hypervisor, git server, resolver and monitoring host | Admin station | ✅ Passed |
-| Git over SSH, port 2222 | Admin station | ✅ Passed after the `DOCKER-USER` rule |
-| Remote desktop | Two stations, route acceptance off | ✅ Passed after policy 6 and the host rules |
+| Address on the new segment | Each wired station | Passed |
+| DNS answers | Each wired station | Passed |
+| HTTPS to the reverse proxy | Each wired station | Passed |
+| Prometheus port, must be blocked | Each wired station | Timed out |
+| Hypervisor console | Owner station | Reachable |
+| Core traffic leaves over the wired interface, not the tunnel | Two stations, after route acceptance was turned off | Passed |
+| First hop is the Clients gateway | Admin station | Passed |
+| SSH to a hypervisor, git server, resolver and monitoring host | Admin station | Passed |
+| Git over SSH, port 2222 | Admin station | Passed after the `DOCKER-USER` rule |
+| Remote desktop | Two stations, route acceptance off | Passed after policy 6 and the host rules |
 
 The checks on the first three stations ran before route acceptance was turned off. Their blocked-port timeouts still prove enforcement. Their "reachable" results could have used the tunnel, so they are not counted as proof.
 
@@ -54,12 +54,12 @@ The checks on the first three stations ran before route acceptance was turned of
 
 | Test | From | Result |
 |---|---|---|
-| Lease on the Wi-Fi segment | Phone, VPN and mobile data off | ✅ Passed |
-| Public sites load | Same phone | ✅ Passed |
-| Hypervisor by name and by address, must fail | Same phone | ✅ Did not load |
-| Router admin page, must fail | Same phone | ✅ Did not load |
-| Direct path to each subnet router | Laptop, Tailscale on | ✅ Both, after the host rule on one router |
-| Hypervisor, remote desktop, must fail | Laptop, Tailscale off | ✅ Did not load; remote desktop shows machines offline |
+| Lease on the Wi-Fi segment | Phone, VPN and mobile data off | Passed |
+| Public sites load | Same phone | Passed |
+| Hypervisor by name and by address, must fail | Same phone | Did not load |
+| Router admin page, must fail | Same phone | Did not load |
+| Direct path to each subnet router | Laptop, Tailscale on | Both, after the host rule on one router |
+| Hypervisor, remote desktop, must fail | Laptop, Tailscale off | Did not load; remote desktop shows machines offline |
 
 ---
 
@@ -67,8 +67,8 @@ The checks on the first three stations ran before route acceptance was turned of
 
 | Test | Result |
 |---|---|
-| Prometheus count of up targets after the sitting | ✅ Same as before the sitting |
-| DNS on node addresses and on the VIP, UDP and TCP | ✅ Passed |
+| Prometheus count of up targets after the sitting | Same as before the sitting |
+| DNS on node addresses and on the VIP, UDP and TCP | Passed |
 
 ---
 

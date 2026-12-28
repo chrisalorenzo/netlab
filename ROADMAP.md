@@ -19,7 +19,7 @@ Project 2 starts with a completed managed router/switch cutover. On 2026-09-27 t
 
 ## Phase 1 - Managed Router/Switch Cutover and Baseline Validation
 
-Status: ✅ Complete
+Status: Complete
 
 Focus:
 
@@ -40,7 +40,7 @@ Documentation:
 
 ## Phase 2 - VLAN Segmentation
 
-Status: 🔄 In Progress (first sitting 2026-11-15 to 2026-11-16)
+Status: In Progress (first sitting 2026-11-15 to 2026-11-16)
 
 Done:
 
@@ -62,7 +62,7 @@ Documentation:
 
 ## Phase 3 - Firewall Policy
 
-Status: ⏳ Planned (the base zone matrix landed in Phase 2)
+Status: Planned (the base zone matrix landed in Phase 2)
 
 [Phase 3 documentation](docs/phase-3-firewall-policy/)
 
@@ -79,7 +79,7 @@ Goals:
 
 ## Phase 4 - Wireless SSID Mapping
 
-Status: ⏳ Planned
+Status: Planned
 
 [Phase 4 documentation](docs/phase-4-wireless-ssid-mapping/)
 
@@ -95,7 +95,7 @@ Goals:
 
 ## Phase 5 - Monitoring and Operations
 
-Status: ⏳ Planned
+Status: Planned
 
 [Phase 5 documentation](docs/phase-5-monitoring-and-operations/)
 

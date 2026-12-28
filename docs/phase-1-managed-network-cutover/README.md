@@ -36,17 +36,17 @@ The purpose of this phase was to complete the managed router/switch cutover firs
 
 | Area | Result |
 |---|---:|
-| ER605 router/firewall cutover | ✅ Complete |
-| TL-SG2210P managed switch integration | ✅ Complete |
-| Deco AP mode migration | ✅ Complete |
-| DHCP validation | ✅ Passed |
-| DNS validation through Pi-hole VIP | ✅ Passed |
-| Pi-hole HA DNS availability | ✅ Passed |
-| Proxmox service reachability | ✅ Passed |
-| Grafana monitoring access | ✅ Passed |
-| Omada Controller access | ✅ Passed |
-| RustDesk remote access | ✅ Passed |
-| Rollback required | ❌ No |
+| ER605 router/firewall cutover | Complete |
+| TL-SG2210P managed switch integration | Complete |
+| Deco AP mode migration | Complete |
+| DHCP validation | Passed |
+| DNS validation through Pi-hole VIP | Passed |
+| Pi-hole HA DNS availability | Passed |
+| Proxmox service reachability | Passed |
+| Grafana monitoring access | Passed |
+| Omada Controller access | Passed |
+| RustDesk remote access | Passed |
+| Rollback required | No |
 
 ---
 
